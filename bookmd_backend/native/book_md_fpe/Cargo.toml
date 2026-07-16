@@ -1,0 +1,17 @@
+[package]
+name = "book_md_fpe"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "book_md_fpe"
+crate-type = ["cdylib"]
+
+[dependencies]
+rustler = "0.38"
+fpe = "0.6"
+aes = "0.8"
+
+[profile.release]
+opt-level = 3
+lto = true

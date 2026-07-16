@@ -1,0 +1,29 @@
+services:
+  app:
+    build: .
+    ports:
+      - "4000:4000"
+    environment:
+      - PHX_SERVER=true
+      - PORT=4000
+      - FPE_KEY_FILE=/app/priv/fpe/key.bin
+      - DATABASE_PATH=/app/data/book_md.db
+      - SMTP_RELAY=mailhog
+      - SMTP_PORT=1025
+      - SECRET_KEY_BASE=dev-secret-key-base-do-not-use-in-production-change-me
+    volumes:
+      - app_data:/app/data
+      - ./priv/fpe/key.bin:/app/priv/fpe/key.bin:ro
+    depends_on:
+      mailhog:
+        condition: service_started
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    ports:
+      - "1025:1025"  # SMTP
+      - "8025:8025"  # Web UI
+    restart: unless-stopped
+
+volumes:
+  app_data:

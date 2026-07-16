@@ -1,0 +1,32 @@
+services:
+  # ── Backend (Elixir/Phoenix) ─────────────────────────────────────
+  app:
+    build: ./bookmd_backend
+    ports:
+      - "4000:4000"
+    environment:
+      - FPE_KEY_FILE=/app/priv/fpe/key.bin
+      - DATABASE_PATH=/app/data/book_md.db
+      - SECRET_KEY_BASE=dev-secret-key-base-do-not-use-in-production-change-me
+    volumes:
+      - app_data:/app/data
+      - ./bookmd_backend/priv/fpe/key.bin:/app/priv/fpe/key.bin:ro
+    restart: unless-stopped
+
+  # ── Frontend (Next.js) ───────────────────────────────────────────
+  frontend:
+    build:
+      context: ./bookmd_frontend
+      target: prod
+      args:
+        - NEXT_PUBLIC_API_BASE_URL=http://localhost:4000
+    ports:
+      - "3000:3000"
+    environment:
+      - API_BASE_URL=http://app:4000
+    depends_on:
+      - app
+    restart: unless-stopped
+
+volumes:
+  app_data:

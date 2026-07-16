@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+deps/
+_build/
+
+# Build outputs
+.next/
+dist/
+
+# Environment
+.env
+.env.local
+.env*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data
+*.db
+*.db-journal
+bookmd_backend/priv/fpe/key*.bin
+
+# Rust build artifacts
+bookmd_backend/native/book_md_fpe/target/
+
+# Compiled NIF binaries (built by mix compile / Docker build)
+bookmd_backend/priv/native/
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Docker
+docker-compose.override.yml
+
+# Misc
+*.log
+openapi-ts-error-*.log
+.dexter/
